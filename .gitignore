@@ -1,0 +1,86 @@
+# Media files - don't commit downloaded audio/video
+media/**/*.mp3
+media/**/*.wav
+media/**/*.webm
+media/**/*.mp4
+media/**/*.m4a
+media/**/*.flac
+media/**/*.ogg
+
+# Keep directory structure but ignore files
+!media/samples/.gitkeep
+!media/archive/.gitkeep
+!media/bedrock/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+audiotools_crash.log
+audiotools_debug.log
+
+# Settings (may contain sensitive data)
+audiotools_settings.json
+
+# yt-dlp cache and temp files
+*.part
+*.ytdl
+*.temp
+*.tmp
+cookies.txt
+
+# System files
+Thumbs.db
+desktop.ini
+NUL
+nul
+
+# Demucs output folders (large separated audio files)
+separated/
+
+# yt-dlp source code (reference only, not needed in repo)
+yt-dlp-master/
+
+# Keep these important files
+!README.md
+!requirements.txt
+!*.py
+!*.bat
+!*.ico
+!*.png
+!*.exe
+!readme.txt

@@ -1,0 +1,12 @@
+Examples:
+==========
+
+& .\yt-dlp.exe -f bestaudio -x --audio-format mp3 https://www.youtube.com/watch?v=D9VtrNThLjU
+
+
+Notes:
+========
+If you get errors, try updating:
+./yt-dlp.exe -U
+
+
