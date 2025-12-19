@@ -75,6 +75,19 @@ def save_settings(settings):
         pass
 
 
+def save_folder_setting(key, folder_path):
+    """Save a specific folder path to settings."""
+    settings = load_settings()
+    settings[key] = str(folder_path)
+    save_settings(settings)
+
+
+def load_folder_setting(key, default=None):
+    """Load a specific folder path from settings."""
+    settings = load_settings()
+    return settings.get(key, default or str(DEFAULT_DOWNLOAD_PATH))
+
+
 class ProcessWorker(QObject):
     """Worker for running subprocess commands without blocking UI."""
     output = pyqtSignal(str)
@@ -148,11 +161,18 @@ class YouTubeDownloaderTab(QWidget):
         # Output folder
         folder_row = QHBoxLayout()
         folder_row.addWidget(QLabel("Output Folder:"))
-        self.folder_input = QLineEdit(str(DEFAULT_DOWNLOAD_PATH))
+        # Load saved folder path
+        saved_folder = load_folder_setting('downloader_output_folder')
+        self.folder_input = QLineEdit(saved_folder)
         folder_row.addWidget(self.folder_input)
         browse_btn = QPushButton("Browse...")
         browse_btn.clicked.connect(self.browse_folder)
         folder_row.addWidget(browse_btn)
+        save_btn = QPushButton("💾 Save")
+        save_btn.setToolTip("Save this folder as default")
+        save_btn.setMaximumWidth(60)
+        save_btn.clicked.connect(self.save_folder)
+        folder_row.addWidget(save_btn)
         options_layout.addLayout(folder_row)
 
         # Format selection
@@ -254,6 +274,13 @@ class YouTubeDownloaderTab(QWidget):
         )
         if folder:
             self.folder_input.setText(folder)
+
+    def save_folder(self):
+        """Save the current output folder to settings."""
+        folder = self.folder_input.text().strip()
+        if folder:
+            save_folder_setting('downloader_output_folder', folder)
+            self.log_output.append(f"✓ Saved default download folder: {folder}\n")
 
     def open_output_folder(self):
         """Open the output folder in file explorer."""
@@ -380,11 +407,18 @@ class DemucsTab(QWidget):
         # Output folder
         output_row = QHBoxLayout()
         output_row.addWidget(QLabel("Output Folder:"))
-        self.output_input = QLineEdit(str(DEFAULT_DOWNLOAD_PATH / "separated"))
+        # Load saved folder path
+        saved_output = load_folder_setting('demucs_output_folder', str(DEFAULT_DOWNLOAD_PATH / "separated"))
+        self.output_input = QLineEdit(saved_output)
         output_row.addWidget(self.output_input)
         browse_output_btn = QPushButton("Browse...")
         browse_output_btn.clicked.connect(self.browse_output)
         output_row.addWidget(browse_output_btn)
+        save_output_btn = QPushButton("💾 Save")
+        save_output_btn.setToolTip("Save this folder as default")
+        save_output_btn.setMaximumWidth(60)
+        save_output_btn.clicked.connect(self.save_output_folder)
+        output_row.addWidget(save_output_btn)
         options_layout.addLayout(output_row)
 
         # Model selection
@@ -540,6 +574,13 @@ class DemucsTab(QWidget):
         )
         if folder:
             self.output_input.setText(folder)
+
+    def save_output_folder(self):
+        """Save the current output folder to settings."""
+        folder = self.output_input.text().strip()
+        if folder:
+            save_folder_setting('demucs_output_folder', folder)
+            self.log_output.append(f"✓ Saved default output folder: {folder}\n")
 
     def open_output_folder(self):
         """Open the output folder in file explorer."""
@@ -1468,11 +1509,18 @@ class AudioConverterTab(QWidget):
         # Output folder
         output_row = QHBoxLayout()
         output_row.addWidget(QLabel("Output Folder:"))
-        self.output_input = QLineEdit(str(DEFAULT_DOWNLOAD_PATH / "converted"))
+        # Load saved folder path
+        saved_output = load_folder_setting('converter_output_folder', str(DEFAULT_DOWNLOAD_PATH / "converted"))
+        self.output_input = QLineEdit(saved_output)
         output_row.addWidget(self.output_input)
         browse_output_btn = QPushButton("Browse...")
         browse_output_btn.clicked.connect(self.browse_output)
         output_row.addWidget(browse_output_btn)
+        save_output_btn = QPushButton("💾 Save")
+        save_output_btn.setToolTip("Save this folder as default")
+        save_output_btn.setMaximumWidth(60)
+        save_output_btn.clicked.connect(self.save_output_folder)
+        output_row.addWidget(save_output_btn)
         options_layout.addLayout(output_row)
 
         options_group.setLayout(options_layout)
@@ -1556,6 +1604,13 @@ class AudioConverterTab(QWidget):
         )
         if folder:
             self.output_input.setText(folder)
+
+    def save_output_folder(self):
+        """Save the current output folder to settings."""
+        folder = self.output_input.text().strip()
+        if folder:
+            save_folder_setting('converter_output_folder', folder)
+            self.log_output.append(f"✓ Saved default output folder: {folder}\n")
 
     def open_output_folder(self):
         """Open the output folder in file explorer."""
